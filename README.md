@@ -26,7 +26,7 @@
 | [`social-content-router`](skills/social-content-router/SKILL.md) | 一条内容要跨选题、写作、配图、发布多个环节 | 规定顺序，以及每一步该读哪个 skill |
 | [`content-quality-gate`](skills/content-quality-gate/SKILL.md) | 决定这条值不值得发，或发前要查重、实测到什么程度 | 选题过滤、已发查重、七项门槛、九种增量、隔离环境实测与取证 |
 | [`xhs-series-formats`](skills/xhs-series-formats/SKILL.md) | 已定题，要按内容类型搭结构 | 常青技巧、测评、扫盲、新闻与榜单、功能介绍、解读、周报七种结构；写长文还是卡片图文 |
-| [`social-copywriting`](skills/social-copywriting/SKILL.md) | 写或改标题、正文、话题、图卡上的字 | 标题与字数规则、句子写法（主语、用词、语序）、禁用句式与问句式小标题、长文与转述写法、去 AI 味（含长文外部审稿）、`lint_copy.py` |
+| [`social-copywriting`](skills/social-copywriting/SKILL.md) | 写或改标题、正文、话题、图卡上的字 | 标题与字数规则、句子写法（主语、用词、语序）、禁用句式与问句式小标题、长文与转述写法、按写作规范 Skill 直接写稿、`lint_copy.py` |
 | [`x-posting`](skills/x-posting/SKILL.md) | 写 X 原创、引用或回复 | 转述他人 Tips 用引用转发、增量写法、中文短帖、一键 intent 链接；共用语言规则见 copywriting |
 | [`xhs-card-design`](skills/xhs-card-design/SKILL.md) | 文字稿已确认，要做小红书 3:4 配图 | 规划每张放什么、选风格、HTML 模板渲染、`check_cards.py` 留白检查 |
 | [`xhs-publish`](skills/xhs-publish/SKILL.md) | 稿和图片都已确认，要发到创作服务平台 | 发布前自查、上传顺序、蓝色话题、「写长文」模板与封面坑点、遇登录或验证码即停、发布后回写 |
@@ -39,7 +39,7 @@
 
 1. **选题与实测** — `content-quality-gate`：对照已发清单，过七项门槛，可实测项留下 `verify/` 日志。
 2. **定类型和形式** — `xhs-series-formats`：在稿件头部写明类型，以及写长文还是卡片图文，按该类型的结构写。
-3. **写文案** — `social-copywriting`（X 另读 `x-posting`）：`lint_copy.py` 输出 PASS，并按需做去 AI 味。
+3. **写文案** — `social-copywriting`（X 另读 `x-posting`）：起稿按写作规范 Skill（例如 zh-natural-writing）写，写完跑检查，`lint_copy.py` 输出 PASS。
 4. **交文字稿确认** — 用户点头之前不做图。
 5. **配图** — `xhs-card-design`：`check_cards.py` 输出 PASS，且逐张看过。
 6. **发布** — 小红书走 `xhs-publish`，X 用 `x-posting` 的 intent 链接。未经确认不发布；登录页或验证码出现即停。
@@ -60,11 +60,7 @@ cp -R skills/* ~/.agents/skills/
 ### 依赖（按需）
 
 - **social-content-router**、**content-quality-gate**、**xhs-series-formats**、**x-posting**、**xhs-publish**：无额外运行时依赖（发布在浏览器里操作；查重和自查会用到 shell / `rg`）。
-- **social-copywriting**：Python 3。可选去 AI 味检测：[lieflat-less-ai-tone](https://github.com/larashero3-dotcom/lieflat-less-ai-tone)（**CC BY-NC 4.0，不随本仓库分发**）。
-  ```bash
-  npx skills add larashero3-dotcom/lieflat-less-ai-tone -g -y
-  ```
-  另可配合任一 `unslop` 类 skill 再砍一遍套话（可选）。
+- **social-copywriting**：Python 3。起稿用的写作规范 Skill 由偏好层指定（例如 zh-natural-writing），不随本仓库分发。
 - **xhs-card-design**：
   - Chrome / Chromium（`scripts/render_html.sh`）
   - Python 3 + Pillow + numpy（`scripts/check_cards.py`，以及部分模板的 `gen.py`）
@@ -172,7 +168,6 @@ README.md
 | rough.js（`doodle/`、`handdrawn/` 手绘模板） | MIT | 是（minified，附 `ROUGHJS-LICENSE.txt`） |
 | Fusion Pixel 等字体 | 各字体自身许可（多为 OFL / SIL） | **否**，只给下载说明，用 `__FONTS_DIR__` 占位 |
 | guizang-social-card | AGPL | **否**，只给安装命令 |
-| lieflat-less-ai-tone | CC BY-NC 4.0 | **否**，只给安装命令 |
 | creator-buddy / xhs-html | 见上游 | **否**，只作可选外部工具提及 |
 
 Owner: [LAwLi3tCoding](https://github.com/LAwLi3tCoding)
