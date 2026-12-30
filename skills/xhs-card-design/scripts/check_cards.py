@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """小红书卡片出图检查（合并旧 pixel_template/check.py 横带检查 + patrol1108 cards_v2_src/check.py 8×6 网格检查）。
 用法: python3 check_cards.py <png...> [--size 1080x1440] [--mode both|band|grid]
+长文封面是 9:15，检查时传 --size 1080x1800。
 深色大底的风格（如像素风大块夜空）网格检查易误报：先看图确认是插画/画面而非空白，再用 --mode band 复核。
 判定（任一不过 → FAIL，退出码 1）:
   1. 尺寸等于 --size（默认 1080×1440，3:4）。
